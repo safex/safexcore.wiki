@@ -1,7 +1,4 @@
 # Safex Wallet RPC Documentation
-
-STILL NOT FINISHED. WORK IN PROGRESS.
-
 This is list of safex-wallet-rpc calls. Each item has input and output explained, with examples of each. The app safex-wallet-rpc is standalone program. 
 
 All safex-wallet-rpc methods use the same JSON RPC interface. 
@@ -39,6 +36,9 @@ This document is updated on 21st December 2018.
 Index of JSON RPC Methods:
 * <a href="#get_balance"> get_balance </a>
 * <a href="#get_address"> get_address </a>
+* <a href="#get_address_index"> get_address_index </a>
+* <a href="#create_address"> create_address </a>
+* <a href="#label_address"> label_address </a>
 * <a href="#get_accounts"> get_accounts </a>
 * <a href="#create_account"> create_account </a>
 * <a href="#label_account"> label_account </a>
@@ -50,8 +50,7 @@ Index of JSON RPC Methods:
 * <a href="#transfer"> transfer </a>
 * <a href="#transfer_token"> transfer_token </a>
 * <a href="#transfer_split"> transfer_split </a>
-* <a href="#sign_transfer"> sign_transfer </a>
-* <a href="#submit_transfer"> submit_transfer </a>
+* <a href="#transfer_token_split"> transfer_token_split </a>
 * <a href="#sweep_dust"> sweep_dust </a>
 * <a href="#sweep_all"> sweep_all </a>
 * <a href="#sweep_single"> sweep_single </a>
@@ -224,6 +223,71 @@ Index of JSON RPC Methods:
             }
         ]
     }
+}
+</code></pre>
+</div>
+
+<h2 id="create_address">create_address </h2>
+
+<p>Create a new address for an account. Optionally, label the new address.</p>
+
+<p>Alias: <em>None</em>.</p>
+
+<p>Inputs:</p>
+
+<ul>
+  <li><em>account_index</em> - unsigned int; Create a new address for this account.</li>
+  <li><em>label</em> - string; (Optional) Label for the new address.</li>
+</ul>
+
+<p>Outputs:</p>
+
+<ul>
+  <li><em>address</em> - string; Newly created address. Base58 representation of the public keys.</li>
+  <li><em>address_index</em> - unsigned int; Index of the new address under the input account.</li>
+</ul>
+
+<p>Example:</p>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"create_address","params":{"account_index":0,"label":"new-sub"}}' -H 'Content-Type: application/json'
+{
+    "id": "0",
+    "jsonrpc": "2.0",
+    "result": {
+        "address": "SFXtsyrprLt5sRkU4Y1gXgAfo9ijSkmZ3M6nmKc8dFRqFg1GbRsNQW3MGPiBSYRrhDE5UqDGzGVkKe2GNJVeuf9E4Rurfj5UzPM54",
+        "address_index": 3
+    }
+}
+</code></pre>
+</div>
+
+<h2 id="label_address">label_address </h2>
+<p>Label an address.</p>
+
+<p>Alias: <em>None</em>.</p>
+
+<p>Inputs:</p>
+
+<ul>
+  <li><em>index</em> - subaddress index; JSON Object containing the major &amp; minor address index:
+    <ul>
+      <li><em>major</em> - unsigned int; Account index for the subaddress.</li>
+      <li><em>minor</em> - unsigned int; Index of the subaddress in the account.</li>
+    </ul>
+  </li>
+  <li><em>label</em> - string; Label for the address.</li>
+</ul>
+
+<p>Outputs: <em>None</em>.</p>
+
+<p>Example:</p>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"label_address","params":{"index":{"major":0,"minor":3},"label":"myLabel"}}' -H 'Content-Type: application/json'
+{
+  "id": "0",
+  "jsonrpc": "2.0",
+  "result": {
+  }
 }
 </code></pre>
 </div>
@@ -501,6 +565,7 @@ Index of JSON RPC Methods:
     </ul>
   </li>
   <li><em>account_index</em> - unsigned int; (Optional) Transfer from this account index. (Defaults to 0)</li>
+  <li><em>subaddr_indices</em> - array of unsigned int; (Optional) Transfer from this set of subaddresses. (Defaults to 0)</li>
   <li><em>priority</em> - unsigned int; Set a priority for the transaction. Accepted Values are: 0-3 for: default, unimportant, normal, elevated, priority.</li>
   <li><em>mixin</em> - unsigned int; Number of outputs from the blockchain to mix with (0 means no mixing).</li>
   <li><em>ring_size</em> - unsigned int; Number of outputs to mix in the transaction (this output + N decoys from the blockchain).</li>
@@ -561,6 +626,7 @@ Index of JSON RPC Methods:
     </ul>
   </li>
   <li><em>account_index</em> - unsigned int; (Optional) Transfer from this account index. (Defaults to 0)</li>
+  <li><em>subaddr_indices</em> - array of unsigned int; (Optional) Transfer from this set of subaddresses. (Defaults to 0)</li>
   <li><em>priority</em> - unsigned int; Set a priority for the transaction. Accepted Values are: 0-3 for: default, unimportant, normal, elevated, priority.</li>
   <li><em>mixin</em> - unsigned int; Number of outputs from the blockchain to mix with (0 means no mixing).</li>
   <li><em>ring_size</em> - unsigned int; Number of outputs to mix in the transaction (this output + N decoys from the blockchain).</li>
@@ -606,11 +672,173 @@ Index of JSON RPC Methods:
 </div>
 
 <h2 id="transfer_split"> transfer_split </h2>
+<p>Same as transfer, but can split into more than one tx if necessary.</p>
 
+<p>Alias: <em>None</em>.</p>
 
-<h2 id="sign_transfer"> sign_transfer </h2>
-<h2 id="submit_transfer"> submit_transfer </h2>
+<p>Inputs:</p>
+
+<ul>
+  <li><em>destinations</em> - array of destinations to receive SFX:
+    <ul>
+      <li><em>amount</em> - unsigned int; Amount to send to each destination, in <a data-tooltip="Atomic Units refer to the smallest fraction of 1 XMR." href="/resources/moneropedia/atomic-units.html">atomic units</a>.</li>
+      <li><em>address</em> - string; Destination public address.</li>
+    </ul>
+  </li>
+  <li><em>account_index</em> - unsigned int; (Optional) Transfer from this account index. (Defaults to 0)</li>
+  <li><em>subaddr_indices</em> - array of unsigned int; (Optional) Transfer from this set of subaddresses. (Defaults to 0)</li>
+  <li><em>mixin</em> - unsigned int; Number of outputs from the blockchain to mix with (0 means no mixing).</li>
+  <li><em>ring_size</em> - unsigned int; Sets ringsize to n (mixin + 1).</li>
+  <li><em>unlock_time</em> - unsigned int; Number of blocks before the monero can be spent (0 to not add a lock).</li>
+  <li><em>payment_id</em> - string; (Optional) Random 32-byte/64-character hex string to identify a transaction.</li>
+  <li><em>get_tx_keys</em> - boolean; (Optional) Return the transaction keys after sending.</li>
+  <li><em>priority</em> - unsigned int; Set a priority for the transactions. Accepted Values are: 0-3 for: default, unimportant, normal, elevated, priority.</li>
+  <li><em>do_not_relay</em> - boolean; (Optional) If true, the newly created transaction will not be relayed to the monero network. (Defaults to false)</li>
+  <li><em>get_tx_hex</em> - boolean; Return the transactions as hex string after sending</li>
+  <li><em>new_algorithm</em> - boolean; True to use the new transaction construction algorithm, defaults to false.</li>
+  <li><em>get_tx_metadata</em> - boolean; Return list of transaction metadata needed to relay the transfer later.</li>
+</ul>
+
+<p>Outputs:</p>
+
+<ul>
+  <li><em>tx_hash_list</em> - array of: string. The tx hashes of every transaction.</li>
+  <li><em>tx_key_list</em> - array of: string. The transaction keys for every transaction.</li>
+  <li><em>amount_list</em> - array of: integer. The amount transferred for every transaction.</li>
+  <li><em>fee_list</em> - array of: integer. The amount of fees paid for every transaction.</li>
+  <li><em>tx_blob_list</em> - array of: string. The tx as hex string for every transaction.</li>
+  <li><em>tx_metadata_list</em> - array of: string. List of transaction metadata needed to relay the transactions later.</li>
+  <li><em>multisig_txset</em> - string. The set of signing keys used in a multisig transaction (empty for non-multisig).</li>
+  <li><em>unsigned_txset</em> - string. Set of unsigned tx for cold-signing purposes.</li>
+</ul>
+
+<p>Example:</p>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"transfer_split","params":{
+"destinations":[{"amount":100000000000,"address":"SFXtzWm72eF3ViP6tk3L14KqmRc59rPg2MzSfSh8Y8JnHfKXQ2pgbM38iqZZfLkY13FdpQJxdw5WXXJDw1iPh8b3cDNjU7ha5yu"}],"account_index":0, "subaddr_indices":[1],"priority":0,"ring_size":7,"get_tx_key": true}}' -H 'Content-Type: application/json'
+{
+    "id": "0",
+    "jsonrpc": "2.0",
+    "result": {
+        "amount_list": [
+            100000000000
+        ],
+        "fee_list": [
+            200000000
+        ],
+        "multisig_txset": "",
+        "tx_hash_list": [
+            "8095b1fd410796e3c517330bed05421a71d161e17e52e12d19bb25ad8e94c0f4"
+        ]
+    }
+}
+</code></pre>
+</div>
+
+<h2 id="transfer_token_split"> transfer_token_split </h2>
+<p>Same as transfer, but can split into more than one tx if necessary.</p>
+
+<p>Alias: <em>None</em>.</p>
+
+<p>Inputs:</p>
+
+<ul>
+  <li><em>destinations</em> - array of destinations to receive SFT:
+    <ul>
+      <li><em>amount</em> - unsigned int; Amount to send to each destination, in <a data-tooltip="Atomic Units refer to the smallest fraction of 1 XMR." href="/resources/moneropedia/atomic-units.html">atomic units</a>.</li>
+      <li><em>address</em> - string; Destination public address.</li>
+    </ul>
+  </li>
+  <li><em>account_index</em> - unsigned int; (Optional) Transfer from this account index. (Defaults to 0)</li>
+  <li><em>subaddr_indices</em> - array of unsigned int; (Optional) Transfer from this set of subaddresses. (Defaults to 0)</li>
+  <li><em>mixin</em> - unsigned int; Number of outputs from the blockchain to mix with (0 means no mixing).</li>
+  <li><em>ring_size</em> - unsigned int; Sets ringsize to n (mixin + 1).</li>
+  <li><em>unlock_time</em> - unsigned int; Number of blocks before the monero can be spent (0 to not add a lock).</li>
+  <li><em>payment_id</em> - string; (Optional) Random 32-byte/64-character hex string to identify a transaction.</li>
+  <li><em>get_tx_keys</em> - boolean; (Optional) Return the transaction keys after sending.</li>
+  <li><em>priority</em> - unsigned int; Set a priority for the transactions. Accepted Values are: 0-3 for: default, unimportant, normal, elevated, priority.</li>
+  <li><em>do_not_relay</em> - boolean; (Optional) If true, the newly created transaction will not be relayed to the monero network. (Defaults to false)</li>
+  <li><em>get_tx_hex</em> - boolean; Return the transactions as hex string after sending</li>
+  <li><em>new_algorithm</em> - boolean; True to use the new transaction construction algorithm, defaults to false.</li>
+  <li><em>get_tx_metadata</em> - boolean; Return list of transaction metadata needed to relay the transfer later.</li>
+</ul>
+
+<p>Outputs:</p>
+
+<ul>
+  <li><em>tx_hash_list</em> - array of: string. The tx hashes of every transaction.</li>
+  <li><em>tx_key_list</em> - array of: string. The transaction keys for every transaction.</li>
+  <li><em>token_amount_list</em> - array of: integer. The amount transferred for every transaction.</li>
+  <li><em>fee_list</em> - array of: integer. The amount of fees paid for every transaction.</li>
+  <li><em>tx_blob_list</em> - array of: string. The tx as hex string for every transaction.</li>
+  <li><em>tx_metadata_list</em> - array of: string. List of transaction metadata needed to relay the transactions later.</li>
+  <li><em>multisig_txset</em> - string. The set of signing keys used in a multisig transaction (empty for non-multisig).</li>
+  <li><em>unsigned_txset</em> - string. Set of unsigned tx for cold-signing purposes.</li>
+</ul>
+
+<p>Example:</p>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"transfer_token_split","params":{
+"destinations":[{"amount":100000000000,"address":"SFXtzWm72eF3ViP6tk3L14KqmRc59rPg2MzSfSh8Y8JnHfKXQ2pgbM38iqZZfLkY13FdpQJxdw5WXXJDw1iPh8b3cDNjU7ha5yu"}],"account_index":0, "priority":0,"ring_size":7,"get_tx_key": true}}' -H 'Content-Type: application/json'
+{
+    "id": "0",
+    "jsonrpc": "2.0",
+    "result": {
+        "fee_list": [
+            405009016
+        ],
+        "multisig_txset": "",
+        "token_amount_list": [
+            10000000000
+        ],
+        "tx_hash_list": [
+            "c6f58e54f787f7ac8d05600cea3c5045731ba3c0ba68f38d455407ebf1841151"
+        ]
+    }
+}
+</code></pre>
+</div>
+
 <h2 id="sweep_dust"> sweep_dust </h2>
+<p>Send all dust outputs back to the wallet's, to make them easier to spend (and mix).</p>
+
+<p>Alias: <em>sweep_unmixable</em>.</p>
+
+<p>Inputs:</p>
+
+<ul>
+  <li><em>get_tx_keys</em> - boolean; (Optional) Return the transaction keys after sending.</li>
+  <li><em>do_not_relay</em> - boolean; (Optional) If true, the newly created transaction will not be relayed to the monero network. (Defaults to false)</li>
+  <li><em>get_tx_hex</em> - boolean; (Optional) Return the transactions as hex string after sending. (Defaults to false)</li>
+  <li><em>get_tx_metadata</em> - boolean; (Optional) Return list of transaction metadata needed to relay the transfer later. (Defaults to false)</li>
+</ul>
+
+<p>Outputs:</p>
+
+<ul>
+  <li><em>tx_hash_list</em> - array of: string. The tx hashes of every transaction.</li>
+  <li><em>tx_key_list</em> - array of: string. The transaction keys for every transaction.</li>
+  <li><em>amount_list</em> - array of: integer. The amount transferred for every transaction.</li>
+  <li><em>fee_list</em> - array of: integer. The amount of fees paid for every transaction.</li>
+  <li><em>tx_blob_list</em> - array of: string. The tx as hex string for every transaction.</li>
+  <li><em>tx_metadata_list</em> - array of: string. List of transaction metadata needed to relay the transactions later.</li>
+  <li><em>multisig_txset</em> - string. The set of signing keys used in a multisig transaction (empty for non-multisig).</li>
+  <li><em>unsigned_txset</em> - string. Set of unsigned tx for cold-signing purposes.</li>
+</ul>
+
+<p>Example (In this example, <code class="highlighter-rouge">sweep_dust</code> returns nothing because there are no funds to sweep):</p>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"sweep_dust","params":{"get_tx_keys":true}}' -H 'Content-Type: application/json'
+{
+  "id": "0",
+  "jsonrpc": "2.0",
+  "result": {
+    "multisig_txset": "",
+    "unsigned_txset": ""
+  }
+}
+</code></pre>
+</div>
 <h2 id="sweep_all"> sweep_all </h2>
 <h2 id="sweep_single"> sweep_single </h2>
 <h2 id="relay_tx"> relay_tx </h2>
