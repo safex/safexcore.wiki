@@ -840,11 +840,318 @@ Index of JSON RPC Methods:
 </code></pre>
 </div>
 <h2 id="sweep_all"> sweep_all </h2>
+
+<p>Send all unlocked balance to an address.</p>
+
+<p>Alias: <em>None</em>.</p>
+
+<p>Inputs:</p>
+
+<ul>
+  <li><em>address</em> - string; Destination public address.</li>
+  <li><em>account_index</em> - unsigned int; Sweep transactions from this account.</li>
+  <li><em>subaddr_indices</em> - array of unsigned int; (Optional) Sweep from this set of subaddresses in the account.</li>
+  <li><em>priority</em> - unsigned int; (Optional) Priority for sending the sweep transfer, partially determines fee.</li>
+  <li><em>mixin</em> - unsigned int; Number of outputs from the blockchain to mix with (0 means no mixing).</li>
+  <li><em>ring_size</em> - unsigned int; Sets ringsize to n (mixin + 1).</li>
+  <li><em>unlock_time</em> - unsigned int; Number of blocks before the safex coins can be spent (0 to not add a lock).</li>
+  <li><em>payment_id</em> - string; (Optional) Random 32-byte/64-character hex string to identify a transaction.</li>
+  <li><em>get_tx_keys</em> - boolean; (Optional) Return the transaction keys after sending.</li>
+  <li><em>below_amount</em> - unsigned int; (Optional) Include outputs below this amount.</li>
+  <li><em>do_not_relay</em> - boolean; (Optional) If true, do not relay this sweep transfer. (Defaults to false)</li>
+  <li><em>get_tx_hex</em> - boolean; (Optional) return the transactions as hex encoded string. (Defaults to false)</li>
+  <li><em>get_tx_metadata</em> - boolean; (Optional) return the transaction metadata as a string. (Defaults to false)</li>
+</ul>
+
+<p>Outputs:</p>
+
+<ul>
+  <li><em>tx_hash_list</em> - array of: string. The tx hashes of every transaction.</li>
+  <li><em>tx_key_list</em> - array of: string. The transaction keys for every transaction.</li>
+  <li><em>amount_list</em> - array of: integer. The amount transferred for every transaction.</li>
+  <li><em>fee_list</em> - array of: integer. The amount of fees paid for every transaction.</li>
+  <li><em>tx_blob_list</em> - array of: string. The tx as hex string for every transaction.</li>
+  <li><em>tx_metadata_list</em> - array of: string. List of transaction metadata needed to relay the transactions later.</li>
+  <li><em>multisig_txset</em> - string. The set of signing keys used in a multisig transaction (empty for non-multisig).</li>
+  <li><em>unsigned_txset</em> - string. Set of unsigned tx for cold-signing purposes.</li>
+</ul>
+
+<p>Example:</p>
+
+<div><pre><code>$ curl -X POST http://localhost:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"sweep_all","params":{"address":"SFXtzTwwyFKDsWb7xu6nUB1UZ8sZJ9rgbCi5VrAt3AN2MaPUAK6Ggwv4WPQBVDKf1BCBVpiyo3hPbW9KntYvTFkhDpf2RyWMFXg","ring_size":7,"unlock_time":0,"get_tx_keys":true}}' -H 'Content-Type: application/json'
+{
+    "id": "0",
+    "jsonrpc": "2.0",
+    "result": {
+        "amount_list": [
+            99900000000
+        ],
+        "fee_list": [
+            100000000
+        ],
+        "multisig_txset": "",
+        "tx_hash_list": [
+            "c72376ff6ad2a2b336d233d9b2dfcfea2aa9bc1d3af0e29f43005acf6862d9a2"
+        ],
+        "tx_key_list": [
+            "fabc53fecac3052f68c378093e9f087035f9e09c938132ecea46f48a0d971c0c"
+        ]
+    }
+}
+</code></pre>
+</div>
+
 <h2 id="sweep_single"> sweep_single </h2>
+
+<p>Send all of a specific unlocked output to an address.</p>
+
+<p>Alias: <em>None</em>.</p>
+
+<p>Inputs:</p>
+
+<ul>
+  <li><em>address</em> - string; Destination public address.</li>
+  <li><em>account_index</em> - unsigned int; Sweep transactions from this account.</li>
+  <li><em>subaddr_indices</em> - array of unsigned int; (Optional) Sweep from this set of subaddresses in the account.</li>
+  <li><em>priority</em> - unsigned int; (Optional) Priority for sending the sweep transfer, partially determines fee.</li>
+  <li><em>mixin</em> - unsigned int; Number of outputs from the blockchain to mix with (0 means no mixing).</li>
+  <li><em>ring_size</em> - unsigned int; Sets ringsize to n (mixin + 1).</li>
+  <li><em>unlock_time</em> - unsigned int; Number of blocks before the monero can be spent (0 to not add a lock).</li>
+  <li><em>payment_id</em> - string; (Optional) Random 32-byte/64-character hex string to identify a transaction.</li>
+  <li><em>get_tx_keys</em> - boolean; (Optional) Return the transaction keys after sending.</li>
+  <li><em>key_image</em> - string; Key image of specific output to sweep.</li>
+  <li><em>below_amount</em> - unsigned int; (Optional) Include outputs below this amount.</li>
+  <li><em>do_not_relay</em> - boolean; (Optional) If true, do not relay this sweep transfer. (Defaults to false)</li>
+  <li><em>get_tx_hex</em> - boolean; (Optional) return the transactions as hex encoded string. (Defaults to false)</li>
+  <li><em>get_tx_metadata</em> - boolean; (Optional) return the transaction metadata as a string. (Defaults to false)</li>
+</ul>
+
+<p>Outputs:</p>
+
+<ul>
+  <li><em>tx_hash_list</em> - array of: string. The tx hashes of every transaction.</li>
+  <li><em>tx_key_list</em> - array of: string. The transaction keys for every transaction.</li>
+  <li><em>amount_list</em> - array of: integer. The amount transferred for every transaction.</li>
+  <li><em>fee_list</em> - array of: integer. The amount of fees paid for every transaction.</li>
+  <li><em>tx_blob_list</em> - array of: string. The tx as hex string for every transaction.</li>
+  <li><em>tx_metadata_list</em> - array of: string. List of transaction metadata needed to relay the transactions later.</li>
+  <li><em>multisig_txset</em> - string. The set of signing keys used in a multisig transaction (empty for non-multisig).</li>
+  <li><em>unsigned_txset</em> - string. Set of unsigned tx for cold-signing purposes.</li>
+</ul>
+
+<p>Example:</p>
+
+<div><pre><code>$ curl -X POST http://localhost:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"sweep_single","params":{"address":"SFXtzTwwyFKDsWb7xu6nUB1UZ8sZJ9rgbCi5VrAt3AN2MaPUAK6Ggwv4WPQBVDKf1BCBVpiyo3hPbW9KntYvTFkhDpf2RyWMFXg","ring_size":7,"unlock_time":0,,"get_tx_keys":true}}' -H 'Content-Type: application/json'
+{
+  "id": "0",
+  "jsonrpc": "2.0",
+  "result": {
+    "amount": 27126892247503,
+    "fee": 14111630000,
+    "multisig_txset": "",
+    "tx_blob": "",
+    "tx_hash": "c72376ff6ad2a2b336d233d9b2dfcfea2aa9bc1d3af0e29f43005acf6862d9a2",
+    "tx_key": "",
+    "tx_metadata": "",
+    "unsigned_txset": ""
+  }
+}
+</code></pre>
+</div>
+
+
 <h2 id="relay_tx"> relay_tx </h2>
+
+<p>Relay a transaction previously created with <code>"do_not_relay":true</code>.</p>
+
+<p>Alias: <em>None</em>.</p>
+
+<p>Inputs:</p>
+
+<ul>
+  <li><em>hex</em> - string; transaction metadata returned from a <code>transfer</code> method with <code>get_tx_metadata</code> set to <code>true</code>.</li>
+</ul>
+
+<p>Outputs:</p>
+
+<ul>
+  <li><em>tx_hash</em> - String for the publically searchable transaction hash.</li>
+</ul>
+
+<p>Example:</p>
+
+<div><pre><code>$ curl -X POST http://localhost:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"relay_tx","params":{"hex":"...tx_metadata..."}}' -H 'Content-Type: application/json'
+{
+  "id": "0",
+  "jsonrpc": "2.0",
+  "result": {
+    "tx_hash": "1c42dcc5672bb09bccf33fb1e9ab4a498af59a6dbd33b3d0cfb289b9e0e25fa5"
+  }
+}
+</code></pre>
+</div>
+
+
 <h2 id="store"> store </h2>
+<p>Save the wallet file.</p>
+
+<p>Alias: <em>None</em>.</p>
+
+<p>Inputs: <em>None</em>.</p>
+
+<p>Outputs: <em>None</em>.</p>
+
+<p>Example:</p>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"store"}' -H 'Content-Type: application/json'
+{
+  "id": "0",
+  "jsonrpc": "2.0",
+  "result": {
+  }
+}
+</code></pre>
+</div>
+
+
 <h2 id="get_payments"> get_payments </h2>
+
+<p>Get a list of incoming payments using a given payment id.</p>
+
+<p>Alias: <em>None</em>.</p>
+
+<p>Inputs:</p>
+
+<ul>
+  <li><em>payment_id</em> - string; Payment ID used to find the payments (16 characters hex).</li>
+</ul>
+
+<p>Outputs:</p>
+
+<ul>
+  <li><em>payments</em> - list of:
+    <ul>
+      <li><em>payment_id</em> - string; Payment ID matching the input parameter.</li>
+      <li><em>tx_hash</em> - string; Transaction hash used as the transaction ID.</li>
+      <li><em>amount</em> - unsigned int; Amount for this payment.</li>
+      <li><em>block_height</em> - unsigned int; Height of the block that first confirmed this payment.</li>
+      <li><em>unlock_time</em> - unsigned int; Time (in block height) until this payment is safe to spend.</li>
+      <li><em>subaddr_index</em> - subaddress index:
+        <ul>
+          <li><em>major</em> - unsigned int; Account index for the subaddress.</li>
+          <li><em>minor</em> - unsigned int; Index of the subaddress in the account.</li>
+        </ul>
+      </li>
+      <li><em>address</em> - string; Address receiving the payment; Base58 representation of the public keys.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Example:</p>
+
+<div><pre><code>$ curl -X POST http://127.0.0.1:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_payments","params":{"payment_id":"a1b2c3d4e5f61234"}}' -H 'Content-Type: application/json'
+{
+  "id": 0,
+  "jsonrpc": "2.0",
+  "result": {
+    "payments": [
+      {
+        "address": "SFXtzWd5wWCRhgUEU4FVJjBkNS9sarNpbexP6YfZgDYv3bcSVwCZtm9PWnpkoRiifC3uMQJS9ihFmNTbUXr2eWgY7LUMiPBHFgq",
+        "amount": 1500000000000,
+        "block_height": 41108,
+        "payment_id": "a1b2c3d4e5f61234",
+        "subaddr_index": {
+          "major": 0,
+          "minor": 0
+        },
+        "token_amount": 0,
+        "token_transaction": false,
+        "tx_hash": "0b2c5b715d5089b052789b53185721605bd2c336d6a2c011a120089b648b22b6",
+        "unlock_time": 0
+      }
+    ]
+  }
+}
+</code></pre>
+</div>
+
 <h2 id="get_bulk_payments"> get_bulk_payments </h2>
+
+<p>Get a list of incoming payments using a given payment id, or a list of payments ids, from a given height. This method is the preferred method over <code class="highlighter-rouge">get_payments</code> because it has the same functionality but is more extendable. Either is fine for looking up transactions by a single payment ID.</p>
+
+<p>Alias: <em>None</em>.</p>
+
+<p>Inputs:</p>
+
+<ul>
+  <li><em>payment_ids</em> - array of: string; Payment IDs used to find the payments (16 characters hex).</li>
+  <li><em>min_block_height</em> - unsigned int; The block height at which to start looking for payments.</li>
+</ul>
+
+<p>Outputs:</p>
+
+<ul>
+  <li><em>payments</em> - list of:
+    <ul>
+      <li><em>payment_id</em> - string; Payment ID matching one of the input IDs.</li>
+      <li><em>tx_hash</em> - string; Transaction hash used as the transaction ID.</li>
+      <li><em>amount</em> - unsigned int; Amount for this payment.</li>
+      <li><em>block_height</em> - unsigned int; Height of the block that first confirmed this payment.</li>
+      <li><em>unlock_time</em> - unsigned int; Time (in block height) until this payment is safe to spend.</li>
+      <li><em>subaddr_index</em> - subaddress index:
+        <ul>
+          <li><em>major</em> - unsigned int; Account index for the subaddress.</li>
+          <li><em>minor</em> - unsigned int; Index of the subaddress in the account.</li>
+        </ul>
+      </li>
+      <li><em>address</em> - string; Address receiving the payment; Base58 representation of the public keys.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Example:</p>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:18082/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_bulk_payments","params":{"payment_ids":["52cf9717af42a7002a40e9ed09c383248fce78da9c6652fc9f28a5ddac9c0069"],"min_block_height":"120000"}}' -H 'Content-Type: application/json'
+{
+  "id": 0,
+  "jsonrpc": "2.0",
+  "result": {
+    "payments": [
+      {
+        "address": "SFXtzWd5wWCRhgUEU4FVJjBkNS9sarNpbexP6YfZgDYv3bcSVwCZtm9PWnpkoRiifC3uMQJS9ihFmNTbUXr2eWgY7LUMiPBHFgq",
+        "amount": 500000000000,
+        "block_height": 41104,
+        "payment_id": "52cf9717af42a7002a40e9ed09c383248fce78da9c6652fc9f28a5ddac9c0069",
+        "subaddr_index": {
+          "major": 0,
+          "minor": 0
+        },
+        "token_amount": 0,
+        "token_transaction": false,
+        "tx_hash": "f387b9de42801795061113e072cc9be2c41af3f88141588b432c9473ab70617f",
+        "unlock_time": 0
+      },
+      {
+        "address": "SFXtzWd5wWCRhgUEU4FVJjBkNS9sarNpbexP6YfZgDYv3bcSVwCZtm9PWnpkoRiifC3uMQJS9ihFmNTbUXr2eWgY7LUMiPBHFgq",
+        "amount": 250000000000,
+        "block_height": 41104,
+        "payment_id": "52cf9717af42a7002a40e9ed09c383248fce78da9c6652fc9f28a5ddac9c0069",
+        "subaddr_index": {
+          "major": 0,
+          "minor": 0
+        },
+        "token_amount": 0,
+        "token_transaction": false,
+        "tx_hash": "3db35a20cdbc215af901087258a7f14d361731ace99d5f927e89fdf87b96c8a2",
+        "unlock_time": 0
+      }
+    ]
+  }
+}
+</code></pre>
+</div>
+
+
 <h2 id="incoming_transfers"> incoming_transfers </h2>
 <h2 id="query_key"> query_key </h2>
 <h2 id="make_integrated_address"> make_integrated_address </h2>
