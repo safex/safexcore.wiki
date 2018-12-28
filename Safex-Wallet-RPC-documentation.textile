@@ -911,7 +911,7 @@ Index of JSON RPC Methods:
   <li><em>priority</em> - unsigned int; (Optional) Priority for sending the sweep transfer, partially determines fee.</li>
   <li><em>mixin</em> - unsigned int; Number of outputs from the blockchain to mix with (0 means no mixing).</li>
   <li><em>ring_size</em> - unsigned int; Sets ringsize to n (mixin + 1).</li>
-  <li><em>unlock_time</em> - unsigned int; Number of blocks before the monero can be spent (0 to not add a lock).</li>
+  <li><em>unlock_time</em> - unsigned int; Number of blocks before the safex can be spent (0 to not add a lock).</li>
   <li><em>payment_id</em> - string; (Optional) Random 32-byte/64-character hex string to identify a transaction.</li>
   <li><em>get_tx_keys</em> - boolean; (Optional) Return the transaction keys after sending.</li>
   <li><em>key_image</em> - string; Key image of specific output to sweep.</li>
@@ -2100,8 +2100,8 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <ul>
   <li><em>height</em> - unsigned int;</li>
-  <li><em>spent</em> - unsigned int; Amount (in <a data-tooltip="Atomic Units refer to the smallest fraction of 1 XMR." href="/resources/moneropedia/atomic-units.html">atomic units</a>) spent from those key images.</li>
-  <li><em>unspent</em> - unsigned int; Amount (in <a data-tooltip="Atomic Units refer to the smallest fraction of 1 XMR." href="/resources/moneropedia/atomic-units.html">atomic units</a>) still available from those key images.</li>
+  <li><em>spent</em> - unsigned int; Amount (in atomic units) spent from those key images.</li>
+  <li><em>unspent</em> - unsigned int; Amount (in atomic units) still available from those key images.</li>
 </ul>
 
 <p>Example:</p>
@@ -2342,7 +2342,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <h2 id="start_mining"> start_mining </h2>
 
-<p>Start mining in the Monero daemon.</p>
+<p>Start mining in the Safex daemon.</p>
 
 <p>Alias: <em>None</em>.</p>
 
@@ -2370,7 +2370,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <h2 id="stop_mining"> stop_mining </h2>
 
-<p>Stop mining in the Monero daemon.</p>
+<p>Stop mining in the Safex daemon.</p>
 
 <p>Alias: <em>None</em>.</p>
 
