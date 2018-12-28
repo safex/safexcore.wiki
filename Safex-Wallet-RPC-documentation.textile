@@ -3,7 +3,7 @@ This is list of safex-wallet-rpc calls. Each item has input and output explained
 
 All safex-wallet-rpc methods use the same JSON RPC interface. 
 <pre><code>IP=127.0.0.1
-PORT=18082
+PORT=17000
 METHOD="make_integrated_address"
 PARAMS="{\"payment_id\":\"1234567890123456789012345678900012345678901234567890123456789000\"}"
 curl \
@@ -17,7 +17,7 @@ If the safex-wallet-rp was executed with <code>--rpc-login</code> argument as <c
 <pre>
 <code class="json">
 IP=127.0.0.1
-PORT=18082
+PORT=17000
 METHOD="make_integrated_address"
 PARAMS="{\"payment_id\":\"1234567890123456789012345678900012345678901234567890123456789000\"}"
 curl \
