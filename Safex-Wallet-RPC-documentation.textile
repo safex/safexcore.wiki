@@ -1091,6 +1091,8 @@ Index of JSON RPC Methods:
       <li><em>payment_id</em> - string; Payment ID matching one of the input IDs.</li>
       <li><em>tx_hash</em> - string; Transaction hash used as the transaction ID.</li>
       <li><em>amount</em> - unsigned int; Amount for this payment.</li>
+      <li><em>token_amount</em> - unsigned int; Token amount for this payment.</li>
+      <li><em>token_transaction</em> - bool; Does transaction contains tokens.</li>
       <li><em>block_height</em> - unsigned int; Height of the block that first confirmed this payment.</li>
       <li><em>unlock_time</em> - unsigned int; Time (in block height) until this payment is safe to spend.</li>
       <li><em>subaddr_index</em> - subaddress index:
