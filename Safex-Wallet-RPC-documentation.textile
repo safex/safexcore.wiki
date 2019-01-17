@@ -605,7 +605,7 @@ Index of JSON RPC Methods:
 </code></pre>
 </div>
 
-<h2 id="transfer_token"> transfer </h2>
+<h2 id="transfer_token"> transfer_token </h2>
 
 <p>Send Safex Token to a number of recipients.</p>
 
