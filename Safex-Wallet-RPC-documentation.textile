@@ -135,7 +135,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div><pre><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_balance","params":{"account_index":0,"address_indices":[0,1]}}' -H 'Content-Type: application/json'
+<div><pre><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_balance","params":{"account_index":0,"address_indices":[0,1]}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -191,7 +191,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div><pre><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_address","params":{"account_index":0,"address_index":[0,1,4]}}' -H 'Content-Type: application/json'
+<div><pre><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_address","params":{"account_index":0,"address_index":[0,1,4]}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -244,7 +244,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"create_address","params":{"account_index":0,"label":"new-sub"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"create_address","params":{"account_index":0,"label":"new-sub"}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -277,7 +277,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"label_address","params":{"index":{"major":0,"minor":3},"label":"myLabel"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"label_address","params":{"index":{"major":0,"minor":3},"label":"myLabel"}}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -533,7 +533,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div><pre><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_height"}' -H 'Content-Type: application/json'
+<div><pre><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_height"}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -587,7 +587,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div ><pre><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"transfer","params":{
+<div ><pre><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"transfer","params":{
 "destinations":[{"amount":100000000000,"address":"SafextzWm72eF3ViP6tk3L14KqmRc59rPg2MzSfSh8Y8JnHfKXQ2pgbM38iqZZfLkY13FdpQJxdw5WXXJDw1iPh8b3cDNjU7ha5yu"}],"account_index":0,"priority":0,"ring_size":7,"get_tx_key": true}}' -H 'Content-Type: application/json'
 {
     "id": "0",
@@ -648,7 +648,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"transfer_token","params":{
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"transfer_token","params":{
 "destinations":[{"amount":20000000000,"address":"SafextzWm72eF3ViP6tk3L14KqmRc59rPg2MzSfSh8Y8JnHfKXQ2pgbM38iqZZfLkY13FdpQJxdw5WXXJDw1iPh8b3cDNjU7ha5yu"}],"account_index":0,"priority":0,"ring_size":7,"get_tx_key": true}}' -H 'Content-Type: application/json'
 {
     "id": "0",
@@ -709,7 +709,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"transfer_split","params":{
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"transfer_split","params":{
 "destinations":[{"amount":100000000000,"address":"SafextzWm72eF3ViP6tk3L14KqmRc59rPg2MzSfSh8Y8JnHfKXQ2pgbM38iqZZfLkY13FdpQJxdw5WXXJDw1iPh8b3cDNjU7ha5yu"}],"account_index":0, "subaddr_indices":[1],"priority":0,"ring_size":7,"get_tx_key": true}}' -H 'Content-Type: application/json'
 {
     "id": "0",
@@ -773,7 +773,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"transfer_token_split","params":{
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"transfer_token_split","params":{
 "destinations":[{"amount":100000000000,"address":"SafextzWm72eF3ViP6tk3L14KqmRc59rPg2MzSfSh8Y8JnHfKXQ2pgbM38iqZZfLkY13FdpQJxdw5WXXJDw1iPh8b3cDNjU7ha5yu"}],"account_index":0, "priority":0,"ring_size":7,"get_tx_key": true}}' -H 'Content-Type: application/json'
 {
     "id": "0",
@@ -823,7 +823,7 @@ Index of JSON RPC Methods:
 
 <p>Example (In this example, <code >sweep_dust</code> returns nothing because there are no funds to sweep):</p>
 
-<div><pre><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"sweep_dust","params":{"get_tx_keys":true}}' -H 'Content-Type: application/json'
+<div><pre><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"sweep_dust","params":{"get_tx_keys":true}}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -998,7 +998,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"store"}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"store"}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -1044,7 +1044,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div><pre><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_payments","params":{"payment_id":"a1b2c3d4e5f61234"}}' -H 'Content-Type: application/json'
+<div><pre><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_payments","params":{"payment_id":"a1b2c3d4e5f61234"}}' -H 'Content-Type: application/json'
 {
   "id": 0,
   "jsonrpc": "2.0",
@@ -1108,7 +1108,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_bulk_payments","params":{"payment_ids":["52cf9717af42a7002a40e9ed09c383248fce78da9c6652fc9f28a5ddac9c0069"],"min_block_height":"120000"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_bulk_payments","params":{"payment_ids":["52cf9717af42a7002a40e9ed09c383248fce78da9c6652fc9f28a5ddac9c0069"],"min_block_height":"120000"}}' -H 'Content-Type: application/json'
 {
   "id": 0,
   "jsonrpc": "2.0",
@@ -1180,7 +1180,7 @@ Index of JSON RPC Methods:
 
 <p>Example, get available transfers:</p>
 
-<div><pre><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"incoming_transfers","params":{"transfer_type":"available","account_index":0,"subaddr_indices":[3],"verbose":true}}' -H 'Content-Type: application/json'
+<div><pre><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"incoming_transfers","params":{"transfer_type":"available","account_index":0,"subaddr_indices":[3],"verbose":true}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1246,7 +1246,7 @@ Index of JSON RPC Methods:
 
 <p>Example (Query view key):</p>
 
-<div><pre><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"query_key","params":{"key_type":"view_key"}}' -H 'Content-Type: application/json'
+<div><pre><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"query_key","params":{"key_type":"view_key"}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1259,7 +1259,7 @@ Index of JSON RPC Methods:
 
 <p>Example (Query mnemonic key):</p>
 
-<div><pre><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"query_key","params":{"key_type":"mnemonic"}}' -H 'Content-Type: application/json'
+<div><pre><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"query_key","params":{"key_type":"mnemonic"}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1292,7 +1292,7 @@ Index of JSON RPC Methods:
 
 <p>Example (Payment ID is empty, use a random ID):</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"make_integrated_address","params":{"standard_address":"Safex5ytKP518TZ4rv3bqoVvapwHdcAsoKjQv1uSBnAuCKUeFtokCgZEiY9zDrBKC3PTbnYdZkUUnMQGSgod3BUoeDoU6ddWXhz3M"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"make_integrated_address","params":{"standard_address":"Safex5ytKP518TZ4rv3bqoVvapwHdcAsoKjQv1uSBnAuCKUeFtokCgZEiY9zDrBKC3PTbnYdZkUUnMQGSgod3BUoeDoU6ddWXhz3M"}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1326,7 +1326,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"split_integrated_address","params":{"integrated_address": "Safexizb4NCZ7fqg16S8Fhcud2UH7SvHUN9btteJVpfiWpPTzRYyNbdisRQLRLJNoNJV25RVLr8MwQzuGrCuoNKFCX7qwgpPDGF8DYekmzH4oTC88"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"split_integrated_address","params":{"integrated_address": "Safexizb4NCZ7fqg16S8Fhcud2UH7SvHUN9btteJVpfiWpPTzRYyNbdisRQLRLJNoNJV25RVLr8MwQzuGrCuoNKFCX7qwgpPDGF8DYekmzH4oTC88"}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1351,7 +1351,7 @@ Index of JSON RPC Methods:
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"stop_wallet"}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"stop_wallet"}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -1375,7 +1375,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"rescan_blockchain"}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"rescan_blockchain"}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -1401,7 +1401,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"set_tx_notes","params":{"txids":["53ef80bee59294f86618b85421c321a7841272cf6e5ab01e111fa3bf8a6f55a8"],"notes":["This is an example"]}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"set_tx_notes","params":{"txids":["53ef80bee59294f86618b85421c321a7841272cf6e5ab01e111fa3bf8a6f55a8"],"notes":["This is an example"]}}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -1431,7 +1431,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_tx_notes","params":{"txids":["53ef80bee59294f86618b85421c321a7841272cf6e5ab01e111fa3bf8a6f55a8"]}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_tx_notes","params":{"txids":["53ef80bee59294f86618b85421c321a7841272cf6e5ab01e111fa3bf8a6f55a8"]}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1461,7 +1461,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"set_attribute","params":{"key":"my_attribute","value":"my_value"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"set_attribute","params":{"key":"my_attribute","value":"my_value"}}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -1491,7 +1491,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_attribute","params":{"key":"my_attribute"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_attribute","params":{"key":"my_attribute"}}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -1522,7 +1522,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_tx_key","params":{"txid":"370ae37b41755fa34cf88ad79b39ab4bd6ebe75f215223d6e32842cdbf791624"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_tx_key","params":{"txid":"370ae37b41755fa34cf88ad79b39ab4bd6ebe75f215223d6e32842cdbf791624"}}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -1560,7 +1560,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"check_tx_key","params":{"txid":"19d5089f9469db3d90aca9024dfcb17ce94b948300101c8345a5e9f7257353be","tx_key":"feba662cf8fb6d0d0da18fc9b70ab28e01cc76311278fdd7fe7ab16360762b06","address":"7BnERTpvL5MbCLtj5n9No7J5oE5hHiB3tVCK5cjSvCsYWD2WRJLFuWeKTLiXo5QJqt2ZwUaLy2Vh1Ad51K7FNgqcHgjW85o"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"check_tx_key","params":{"txid":"19d5089f9469db3d90aca9024dfcb17ce94b948300101c8345a5e9f7257353be","tx_key":"feba662cf8fb6d0d0da18fc9b70ab28e01cc76311278fdd7fe7ab16360762b06","address":"7BnERTpvL5MbCLtj5n9No7J5oE5hHiB3tVCK5cjSvCsYWD2WRJLFuWeKTLiXo5QJqt2ZwUaLy2Vh1Ad51K7FNgqcHgjW85o"}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1597,7 +1597,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_tx_proof","params":{"txid":"6fe3d7f2713aaeaaedf82a9ed91b3185d75642c88c6fc733d5b13022d1cbf4b2","address":"SafextzUTFwxzj4MGL6Ah496ihRo7AUuJfgdBewqeK5D6PC6LrJF5DbdJJ9nc39eSS3GD7Tk7sL5gYnHX6MJDrMJJYPRxePoCU62P"}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_tx_proof","params":{"txid":"6fe3d7f2713aaeaaedf82a9ed91b3185d75642c88c6fc733d5b13022d1cbf4b2","address":"SafextzUTFwxzj4MGL6Ah496ihRo7AUuJfgdBewqeK5D6PC6LrJF5DbdJJ9nc39eSS3GD7Tk7sL5gYnHX6MJDrMJJYPRxePoCU62P"}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1635,7 +1635,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>In the example below, the transaction has been proven:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"check_tx_proof","params":{"txid":"6fe3d7f2713aaeaaedf82a9ed91b3185d75642c88c6fc733d5b13022d1cbf4b2","address":"SafextzUTFwxzj4MGL6Ah496ihRo7AUuJfgdBewqeK5D6PC6LrJF5DbdJJ9nc39eSS3GD7Tk7sL5gYnHX6MJDrMJJYPRxePoCU62P","message":"this is my transaction","signature":"OutProofV1hZvSzZtRTPZBJkSfgUuhwoAvpECgHjbbpbJrmmA28ZCQC2VDtD6EntH5j2r1ysUPJ96cUyUBUDQXcfgxjDdBeWPA5DhWNfo2oiU7Mwhdin23bV9nmocQwdZudGaejH5sNaoJ"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"check_tx_proof","params":{"txid":"6fe3d7f2713aaeaaedf82a9ed91b3185d75642c88c6fc733d5b13022d1cbf4b2","address":"SafextzUTFwxzj4MGL6Ah496ihRo7AUuJfgdBewqeK5D6PC6LrJF5DbdJJ9nc39eSS3GD7Tk7sL5gYnHX6MJDrMJJYPRxePoCU62P","message":"this is my transaction","signature":"OutProofV1hZvSzZtRTPZBJkSfgUuhwoAvpECgHjbbpbJrmmA28ZCQC2VDtD6EntH5j2r1ysUPJ96cUyUBUDQXcfgxjDdBeWPA5DhWNfo2oiU7Mwhdin23bV9nmocQwdZudGaejH5sNaoJ"}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1672,7 +1672,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_spend_proof","params":{"txid":"6fe3d7f2713aaeaaedf82a9ed91b3185d75642c88c6fc733d5b13022d1cbf4b2"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_spend_proof","params":{"txid":"6fe3d7f2713aaeaaedf82a9ed91b3185d75642c88c6fc733d5b13022d1cbf4b2"}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1706,7 +1706,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>In the example below, the spend has been proven:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"check_spend_proof","params":{"txid":"6fe3d7f2713aaeaaedf82a9ed91b3185d75642c88c6fc733d5b13022d1cbf4b2"."signature":"SpendProofV13r7B7u6TrjWVzaDkT3p6KEM1cfHYwb4GoMUoyvT5i8uaLJxu1LNSFPHXNcFg4jwCmiARd2kc1SUnP5GSCcfSim9L7KjZRE3TXKdF58z3cH8NYM29mhxeNS8BFFJchnWDpabxDez92mJLH4N5MFwvnA5JbEBM4RsMdaVJHUPfG17Z2n6gQXSLGQLQc3oJwxV9N3T9TieGFtVPkPiX5GetEYQaCk7yVKMhXVww3Bt9jQEig3nBEBaPM3n6dH41F94bDKKKRnAHP9gP9fUja8W94bJCoXyVvoin5kTZSA8Pm1FSGr8UHJUva6ghewJoJi9Q4ZBNJt5QHEU72eHG9oDBw6CT2uUJ3yicCZDi2XxL3fcZpshDvXeCbEgcGTZCaf8BYJGa3xrrzyyWh98VdX83wpaQX2nz7nVWGM9GCL6E76B4sCnMyLYkReFXgfvSBPNvSmkZcC48hDvaxwQsi28QemUirMwxsPDpvZUnKXAnGzYX1H5M4zFZvEKgUgKHh4H1TpnfEV4uXf2Zvfw9"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"check_spend_proof","params":{"txid":"6fe3d7f2713aaeaaedf82a9ed91b3185d75642c88c6fc733d5b13022d1cbf4b2"."signature":"SpendProofV13r7B7u6TrjWVzaDkT3p6KEM1cfHYwb4GoMUoyvT5i8uaLJxu1LNSFPHXNcFg4jwCmiARd2kc1SUnP5GSCcfSim9L7KjZRE3TXKdF58z3cH8NYM29mhxeNS8BFFJchnWDpabxDez92mJLH4N5MFwvnA5JbEBM4RsMdaVJHUPfG17Z2n6gQXSLGQLQc3oJwxV9N3T9TieGFtVPkPiX5GetEYQaCk7yVKMhXVww3Bt9jQEig3nBEBaPM3n6dH41F94bDKKKRnAHP9gP9fUja8W94bJCoXyVvoin5kTZSA8Pm1FSGr8UHJUva6ghewJoJi9Q4ZBNJt5QHEU72eHG9oDBw6CT2uUJ3yicCZDi2XxL3fcZpshDvXeCbEgcGTZCaf8BYJGa3xrrzyyWh98VdX83wpaQX2nz7nVWGM9GCL6E76B4sCnMyLYkReFXgfvSBPNvSmkZcC48hDvaxwQsi28QemUirMwxsPDpvZUnKXAnGzYX1H5M4zFZvEKgUgKHh4H1TpnfEV4uXf2Zvfw9"}}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -1719,7 +1719,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>In the example below, the wrong message is used, avoiding the spend to be proved:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"check_spend_proof","params":{"txid":"6fe3d7f2713aaeaaedf82a9ed91b3185d75642c88c6fc733d5b13022d1cbf4b2","message":"wrong message","signature":"SpendProofV13r7B7u6TrjWVzaDkT3p6KEM1cfHYwb4GoMUoyvT5i8uaLJxu1LNSFPHXNcFg4jwCmiARd2kc1SUnP5GSCcfSim9L7KjZRE3TXKdF58z3cH8NYM29mhxeNS8BFFJchnWDpabxDez92mJLH4N5MFwvnA5JbEBM4RsMdaVJHUPfG17Z2n6gQXSLGQLQc3oJwxV9N3T9TieGFtVPkPiX5GetEYQaCk7yVKMhXVww3Bt9jQEig3nBEBaPM3n6dH41F94bDKKKRnAHP9gP9fUja8W94bJCoXyVvoin5kTZSA8Pm1FSGr8UHJUva6ghewJoJi9Q4ZBNJt5QHEU72eHG9oDBw6CT2uUJ3yicCZDi2XxL3fcZpshDvXeCbEgcGTZCaf8BYJGa3xrrzyyWh98VdX83wpaQX2nz7nVWGM9GCL6E76B4sCnMyLYkReFXgfvSBPNvSmkZcC48hDvaxwQsi28QemUirMwxsPDpvZUnKXAnGzYX1H5M4zFZvEKgUgKHh4H1TpnfEV4uXf2Zvfw9"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"check_spend_proof","params":{"txid":"6fe3d7f2713aaeaaedf82a9ed91b3185d75642c88c6fc733d5b13022d1cbf4b2","message":"wrong message","signature":"SpendProofV13r7B7u6TrjWVzaDkT3p6KEM1cfHYwb4GoMUoyvT5i8uaLJxu1LNSFPHXNcFg4jwCmiARd2kc1SUnP5GSCcfSim9L7KjZRE3TXKdF58z3cH8NYM29mhxeNS8BFFJchnWDpabxDez92mJLH4N5MFwvnA5JbEBM4RsMdaVJHUPfG17Z2n6gQXSLGQLQc3oJwxV9N3T9TieGFtVPkPiX5GetEYQaCk7yVKMhXVww3Bt9jQEig3nBEBaPM3n6dH41F94bDKKKRnAHP9gP9fUja8W94bJCoXyVvoin5kTZSA8Pm1FSGr8UHJUva6ghewJoJi9Q4ZBNJt5QHEU72eHG9oDBw6CT2uUJ3yicCZDi2XxL3fcZpshDvXeCbEgcGTZCaf8BYJGa3xrrzyyWh98VdX83wpaQX2nz7nVWGM9GCL6E76B4sCnMyLYkReFXgfvSBPNvSmkZcC48hDvaxwQsi28QemUirMwxsPDpvZUnKXAnGzYX1H5M4zFZvEKgUgKHh4H1TpnfEV4uXf2Zvfw9"}}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -1755,7 +1755,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_reserve_proof","params":{"all":false,"account_index":0,"amount":1000000000000, "token":false}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_reserve_proof","params":{"all":false,"account_index":0,"amount":1000000000000, "token":false}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1793,7 +1793,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>In the example below, the reserve has been proven:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"check_reserve_proof","params":{"address":"Safex5ztEZcNUScmGWJYEsPHaBPXbenyXaigRJrvrnEX6CUQjuEkgcgBomBp3cseeNLurzSzdzcThDdC7xFjPFuU2PjNFLfJH6J1E","signature":"ReserveProofV11BZ23sBt9sZJeGccf84mzyAmNCP3KzYbE1111112VKmH111118P3RrxB9rdmEoxmFLEgDxAsSZykvhngF5aGAQywCyiqoThmPWw1BveKxXPPpzA75QwyZUAX4R3UFCQnNSX2QP7Rvd6CrshS6qGFt1hiFu6wt8UdPPRsDZFTCkghNKZXLB6pYjgpjHfKbMQV7TGa1d1DARjjhyTzc5UKvgYeqrisVZRqyJyHksyXdiRE4TJyiRhpBx4vGuPMKRvndKwBS1vxZJe75DVHAyu3uQ8P5v3dkWfoxTDW8hg2aPfXD7Qfjt7yX7DWWKsB9mXjUvyXCc1dqM6rnFGaUQMu84B7aBB8992bXM1o3o77X3NHrXpwrw8xozZFf3pLN6B4t1Bw4fcHMQWe89s7qCQVdmY5YcWVLk1TrnYMgeLP21c18PAuiDSPNMHsgW8N7y8b72j4VtqUdiY1xX8vzXCm6tkgJDMrTHvXdWxTBtdXsmbHPTugn4AsGVqeKNcniXSEujsYu6orDy7"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"check_reserve_proof","params":{"address":"Safex5ztEZcNUScmGWJYEsPHaBPXbenyXaigRJrvrnEX6CUQjuEkgcgBomBp3cseeNLurzSzdzcThDdC7xFjPFuU2PjNFLfJH6J1E","signature":"ReserveProofV11BZ23sBt9sZJeGccf84mzyAmNCP3KzYbE1111112VKmH111118P3RrxB9rdmEoxmFLEgDxAsSZykvhngF5aGAQywCyiqoThmPWw1BveKxXPPpzA75QwyZUAX4R3UFCQnNSX2QP7Rvd6CrshS6qGFt1hiFu6wt8UdPPRsDZFTCkghNKZXLB6pYjgpjHfKbMQV7TGa1d1DARjjhyTzc5UKvgYeqrisVZRqyJyHksyXdiRE4TJyiRhpBx4vGuPMKRvndKwBS1vxZJe75DVHAyu3uQ8P5v3dkWfoxTDW8hg2aPfXD7Qfjt7yX7DWWKsB9mXjUvyXCc1dqM6rnFGaUQMu84B7aBB8992bXM1o3o77X3NHrXpwrw8xozZFf3pLN6B4t1Bw4fcHMQWe89s7qCQVdmY5YcWVLk1TrnYMgeLP21c18PAuiDSPNMHsgW8N7y8b72j4VtqUdiY1xX8vzXCm6tkgJDMrTHvXdWxTBtdXsmbHPTugn4AsGVqeKNcniXSEujsYu6orDy7"}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1866,7 +1866,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_transfers","params":{"in":true,"account_index":1}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_transfers","params":{"in":true,"account_index":1}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -1997,7 +1997,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"sign","params":{"data":"This is sample data to be signed"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"sign","params":{"data":"This is sample data to be signed"}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -2030,7 +2030,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"verify","params":{"data":"This is sample data to be signed","address":"Safex5ztEZcNUScmGWJYEsPHaBPXbenyXaigRJrvrnEX6CUQjuEkgcgBomBp3cseeNLurzSzdzcThDdC7xFjPFuU2PjNFLfJH6J1E","signature":"SigV13pC9tBkEHhiXfdt6er8SJBRjPu38hiftcR8bntTuHL1ZFym9LpMhyhsNVQz2DDy9vp52DSSWMvgw7JkHSeSumayz"}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"verify","params":{"data":"This is sample data to be signed","address":"Safex5ztEZcNUScmGWJYEsPHaBPXbenyXaigRJrvrnEX6CUQjuEkgcgBomBp3cseeNLurzSzdzcThDdC7xFjPFuU2PjNFLfJH6J1E","signature":"SigV13pC9tBkEHhiXfdt6er8SJBRjPu38hiftcR8bntTuHL1ZFym9LpMhyhsNVQz2DDy9vp52DSSWMvgw7JkHSeSumayz"}}' -H 'Content-Type: application/json'
 {
   "id": "0",
   "jsonrpc": "2.0",
@@ -2155,7 +2155,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"make_uri","params":{"address":"Safex5ztEZcNUScmGWJYEsPHaBPXbenyXaigRJrvrnEX6CUQjuEkgcgBomBp3cseeNLurzSzdzcThDdC7xFjPFuU2PjNFLfJH6J1E","token_amount":10,"payment_id":"420fa29b2d9a49f5","tx_description":"Testing out the make_uri function.","recipient_name":"safex testnet wallet"}}'  -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"make_uri","params":{"address":"Safex5ztEZcNUScmGWJYEsPHaBPXbenyXaigRJrvrnEX6CUQjuEkgcgBomBp3cseeNLurzSzdzcThDdC7xFjPFuU2PjNFLfJH6J1E","token_amount":10,"payment_id":"420fa29b2d9a49f5","tx_description":"Testing out the make_uri function.","recipient_name":"safex testnet wallet"}}'  -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
@@ -2197,7 +2197,7 @@ This includes destination addresses, tx secret keys, tx notes, etc.</p>
 
 <p>Example:</p>
 
-<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17000/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"parse_uri","params":{"uri":"safex:Safex5ztEZcNUScmGWJYEsPHaBPXbenyXaigRJrvrnEX6CUQjuEkgcgBomBp3cseeNLurzSzdzcThDdC7xFjPFuU2PjNFLfJH6J1E?tx_payment_id=420fa29b2d9a49f5&tx_token_amount=0.0000000010&recipient_name=safex%20testnet%20wallet&tx_description=Testing%20out%20the%20make_uri%20function."}}' -H 'Content-Type: application/json'
+<div class="highlighter-rouge"><pre class="highlight"><code>$ curl -X POST http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"parse_uri","params":{"uri":"safex:Safex5ztEZcNUScmGWJYEsPHaBPXbenyXaigRJrvrnEX6CUQjuEkgcgBomBp3cseeNLurzSzdzcThDdC7xFjPFuU2PjNFLfJH6J1E?tx_payment_id=420fa29b2d9a49f5&tx_token_amount=0.0000000010&recipient_name=safex%20testnet%20wallet&tx_description=Testing%20out%20the%20make_uri%20function."}}' -H 'Content-Type: application/json'
 {
     "id": "0",
     "jsonrpc": "2.0",
